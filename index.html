@@ -83,11 +83,7 @@
 <style id="codkon-launcher-styles">
   .ck-header-bar { display:flex; align-items:center; justify-content:space-between; width:100%; }
   .ck-launcher-wrap { position:relative; }
-  .ck-launcher-btn {
-    width:36px; height:36px; display:grid; grid-template-columns:repeat(3,1fr); gap:3px;
-    padding:9px; border-radius:8px; border:1px solid rgba(255,255,255,0.16);
-    background:rgba(255,255,255,0.03); cursor:pointer; transition:border-color .15s, background .15s;
-  }
+  .ck-launcher-btn { width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:8px; border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.03); color:rgba(255,255,255,0.9); cursor:pointer; transition:border-color .15s, background .15s; }
   .ck-launcher-btn:hover { border-color:rgba(255,255,255,0.36); background:rgba(255,255,255,0.07); }
   .ck-launcher-btn span { width:3.5px; height:3.5px; border-radius:1px; background:rgba(255,255,255,0.88); display:block; }
   .ck-launcher-menu {
@@ -114,9 +110,7 @@
     <header><div class="ck-header-bar">
       <div class="brand">Codkon<span>.</span></div>
     <div class="ck-launcher-wrap" id="ckLauncherWrap">
-  <button type="button" class="ck-launcher-btn" id="ckLauncherBtn" aria-label="Open Codkon ecosystem launcher" aria-expanded="false">
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-  </button>
+  <button type="button" class="ck-launcher-btn" id="ckLauncherBtn" aria-label="Open Codkon ecosystem launcher" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.4"/><circle cx="8" cy="3" r="1.4"/><circle cx="13" cy="3" r="1.4"/><circle cx="3" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="13" cy="8" r="1.4"/><circle cx="3" cy="13" r="1.4"/><circle cx="8" cy="13" r="1.4"/><circle cx="13" cy="13" r="1.4"/></svg></button>
   <div class="ck-launcher-menu" id="ckLauncherMenu" role="menu">
     <div class="ck-launcher-head"><span>Ecosystem Divisions</span><span>13</span></div>
     <div class="ck-launcher-grid">
@@ -273,6 +267,16 @@
             <span class="card-tag">Fintech</span>
           </div>
           <p class="card-desc">Unified checkout, Mobile Money and card payment gateway, and ecosystem billing ledger.</p>
+        </div>
+        <span class="card-link">→</span>
+      </a>
+      <a class="card" href="https://build.codkon.com">
+        <div>
+          <div class="card-header">
+            <div class="card-title">Kone Build</div>
+            <span class="card-tag">Construction &amp; CAD</span>
+          </div>
+          <p class="card-desc">Structural planning, BIM/CAD workflows, site telemetry, and project build tracking.</p>
         </div>
         <span class="card-link">→</span>
       </a>
