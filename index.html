@@ -80,13 +80,61 @@
     .footer-brand { margin-bottom: 1rem; color: var(--text); font-weight: 600; }
   </style>
   <meta name="description" content="Codkon Technologies — Engineering, AI infrastructure, software platforms, and STEM education ecosystems." />
+<style id="codkon-launcher-styles">
+  .ck-header-bar { display:flex; align-items:center; justify-content:space-between; }
+  .ck-launcher-wrap { position:relative; }
+  .ck-launcher-btn {
+    width:36px; height:36px; display:grid; grid-template-columns:repeat(3,1fr); gap:3px;
+    padding:9px; border-radius:8px; border:1px solid rgba(255,255,255,0.16);
+    background:rgba(255,255,255,0.03); cursor:pointer; transition:border-color .15s, background .15s;
+  }
+  .ck-launcher-btn:hover { border-color:rgba(255,255,255,0.36); background:rgba(255,255,255,0.07); }
+  .ck-launcher-btn span { width:3.5px; height:3.5px; border-radius:1px; background:rgba(255,255,255,0.88); display:block; }
+  .ck-launcher-menu {
+    display:none; position:absolute; right:0; top:calc(100% + 8px); z-index:60;
+    width:min(360px, calc(100vw - 32px)); padding:12px; border-radius:12px;
+    border:1px solid rgba(255,255,255,0.16); background:#0b0d10;
+    box-shadow:0 20px 50px rgba(0,0,0,0.65);
+  }
+  .ck-launcher-menu.open { display:block; }
+  .ck-launcher-head { display:flex; justify-content:space-between; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,0.55); padding:0 4px 8px; }
+  .ck-launcher-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+  .ck-launcher-item {
+    display:block; padding:9px 10px; border-radius:8px; text-decoration:none;
+    border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.02);
+  }
+  .ck-launcher-item:hover { border-color:rgba(255,255,255,0.26); background:rgba(255,255,255,0.06); }
+  .ck-launcher-name { font-size:12px; font-weight:600; color:#fff; }
+  .ck-launcher-tag { font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,0.48); margin-top:2px; }
+</style>
 </head>
 <body>
 
   <div class="container">
-    <header>
+    <header><div class="ck-header-bar">
       <div class="brand">Codkon<span>.</span></div>
-    </header>
+    <div class="ck-launcher-wrap" id="ckLauncherWrap">
+  <button type="button" class="ck-launcher-btn" id="ckLauncherBtn" aria-label="Open Codkon ecosystem launcher" aria-expanded="false">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </button>
+  <div class="ck-launcher-menu" id="ckLauncherMenu" role="menu">
+    <div class="ck-launcher-head"><span>Ecosystem Divisions</span><span>12</span></div>
+    <div class="ck-launcher-grid">
+      <a class="ck-launcher-item" href="https://academy.codkon.com/"><div class="ck-launcher-name">Kone Academy</div><div class="ck-launcher-tag">Education</div></a>
+      <a class="ck-launcher-item" href="https://code.codkon.com/"><div class="ck-launcher-name">Kone Code</div><div class="ck-launcher-tag">Software</div></a>
+      <a class="ck-launcher-item" href="https://ai.codkon.com/"><div class="ck-launcher-name">Kone AI</div><div class="ck-launcher-tag">Machine Learning</div></a>
+      <a class="ck-launcher-item" href="https://digital.codkon.com/"><div class="ck-launcher-name">Kone Digital</div><div class="ck-launcher-tag">Cloud</div></a>
+      <a class="ck-launcher-item" href="https://consult.codkon.com/"><div class="ck-launcher-name">Kone Consult</div><div class="ck-launcher-tag">Consulting</div></a>
+      <a class="ck-launcher-item" href="https://lab.codkon.com/"><div class="ck-launcher-name">Kone Lab</div><div class="ck-launcher-tag">Hardware R&amp;D</div></a>
+      <a class="ck-launcher-item" href="https://kids.codkon.com/"><div class="ck-launcher-name">Kone Kids</div><div class="ck-launcher-tag">STEM Education</div></a>
+      <a class="ck-launcher-item" href="https://shop.codkon.com/"><div class="ck-launcher-name">Kone Shop</div><div class="ck-launcher-tag">E-Commerce</div></a>
+      <a class="ck-launcher-item" href="https://farms.codkon.com/"><div class="ck-launcher-name">Kone Farms</div><div class="ck-launcher-tag">Agritech</div></a>
+      <a class="ck-launcher-item" href="https://warp.codkon.com/"><div class="ck-launcher-name">Kone Warp</div><div class="ck-launcher-tag">Logistics</div></a>
+      <a class="ck-launcher-item" href="https://security.codkon.com/"><div class="ck-launcher-name">Kone Security</div><div class="ck-launcher-tag">Infrastructure</div></a>
+      <a class="ck-launcher-item" href="https://pay.codkon.com/"><div class="ck-launcher-name">Kone Pay</div><div class="ck-launcher-tag">Fintech</div></a>
+    </div>
+  </div>
+</div></div></header>
 
     <section class="hero">
       <h1>Engineering systems, scalable infrastructure, and applied AI.</h1>
@@ -247,5 +295,20 @@
     </footer>
   </div>
 
+<script id="codkon-launcher-script">
+(() => {
+  const wrap = document.getElementById('ckLauncherWrap');
+  const btn = document.getElementById('ckLauncherBtn');
+  const menu = document.getElementById('ckLauncherMenu');
+  if (!wrap || !btn || !menu) return;
+  const setOpen = (open) => {
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!menu.classList.contains('open')); });
+  document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
 </body>
 </html>
