@@ -125,6 +125,27 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 </style>
+<style id="codkon-launcher-mobile-fix">
+  @media (max-width: 640px) {
+    [class*="launcher"][class*="menu"],
+    [class*="launcher"][class*="dropdown"],
+    [class*="launcher"][class*="popover"],
+    [class*="launcher"][class*="panel"],
+    [id*="launcher-menu"],
+    [id*="launcher-dropdown"],
+    .ck-launcher-menu,
+    .ck-launcher-panel {
+      position: fixed !important;
+      top: 68px !important;
+      left: 50% !important;
+      right: auto !important;
+      transform: translateX(-50%) !important;
+      width: min(92vw, 360px) !important;
+      max-width: calc(100vw - 24px) !important;
+      margin: 0 auto !important;
+    }
+  }
+</style>
 </head>
 <body>
 
