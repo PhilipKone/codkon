@@ -15,10 +15,7 @@
     </linearGradient>
     
     <!-- Filters -->
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="12" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-    </filter>
+    
   </defs>
 
   <!-- Background Glow Circle -->
@@ -26,7 +23,7 @@
 
   <!-- Outer Tech circular ring with dashed paths -->
   <circle cx="256" cy="256" r="200" fill="none" stroke="url(#greenGrad)" stroke-width="4" stroke-opacity="0.3" />
-  <circle cx="256" cy="256" r="200" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round" stroke-dasharray="100 40 200 40 50 40" filter="url(#glow)" />
+  <circle cx="256" cy="256" r="200" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round" stroke-dasharray="100 40 200 40 50 40" />
 
   <!-- Inner circular ring -->
   <circle cx="256" cy="256" r="160" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.1" />
@@ -38,12 +35,12 @@
   </g>
   
   <!-- Circuit node circles -->
-  <circle cx="330" cy="200" r="6" fill="#fbbf24" filter="url(#glow)" />
-  <circle cx="182" cy="210" r="6" fill="#fbbf24" filter="url(#glow)" />
+  <circle cx="330" cy="200" r="6" fill="#fbbf24" />
+  <circle cx="182" cy="210" r="6" fill="#fbbf24" />
 
   <!-- Organic Sprout/Leaf (Sustainable Farming) -->
   <!-- Left Leaf -->
-  <path d="M 256 360 C 220 300, 190 280, 190 220 C 190 170, 240 160, 256 160 C 256 160, 256 360, 256 360 Z" fill="url(#greenGrad)" filter="url(#glow)" />
+  <path d="M 256 360 C 220 300, 190 280, 190 220 C 190 170, 240 160, 256 160 C 256 160, 256 360, 256 360 Z" fill="url(#greenGrad)" />
   <!-- Right Leaf -->
   <path d="M 256 360 C 292 300, 322 280, 322 220 C 322 170, 272 160, 256 160 C 256 160, 256 360, 256 360 Z" fill="url(#goldGrad)" />
   
@@ -51,7 +48,7 @@
   <path d="M 256 360 L 256 168" stroke="#ffffff" stroke-width="3" stroke-opacity="0.3" stroke-linecap="round" />
 
   <!-- Small floating smart-node bubbles -->
-  <circle cx="210" cy="180" r="8" fill="#34d399" filter="url(#glow)" opacity="0.8" />
-  <circle cx="300" cy="170" r="10" fill="#fbbf24" filter="url(#glow)" opacity="0.8" />
-  <circle cx="270" cy="130" r="6" fill="#ffffff" filter="url(#glow)" opacity="0.9" />
+  <circle cx="210" cy="180" r="8" fill="#34d399" opacity="0.8" />
+  <circle cx="300" cy="170" r="10" fill="#fbbf24" opacity="0.8" />
+  <circle cx="270" cy="130" r="6" fill="#ffffff" opacity="0.9" />
 </svg>

@@ -7,17 +7,14 @@
     </linearGradient>
     
     <!-- Sophisticated Neural Glow -->
-    <filter id="ai-glow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="4" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-    </filter>
+    
   </defs>
 
   <!-- The Kones Droplet (Perfectly Aligned with Brand Path) -->
   <path d="M 100 40 C 100 40 140 85 140 125 C 140 147 122 165 100 165 C 78 165 60 147 60 125 C 60 85 100 40 100 40 Z" fill="url(#ai-brand-gradient)" />
 
   <!-- AI Neural Core (Re-centered and Balanced) -->
-  <g filter="url(#ai-glow)">
+  <g>
     <circle cx="100" cy="120" r="14" fill="white" />
     
     <!-- Dynamic Neural Branching -->
